@@ -1,5 +1,7 @@
 # Changes
 
+### Rewrote major Optics using `ProFunctor`
+
 ### No inheritance between Optics
 
 ### Principal method changes
@@ -10,6 +12,34 @@
 * `getOption` became `getMaybe`
 
 ### Simplified Constructors
+* Curry Optics constructor and merged Simple Optic constructors
+* Shuffle method and parameter order to be consistent for all Optics
+```scala
+// 0.5.1
+object Lens {
+  def apply[S, T, A, B](_get: S => A, _set: (S, B) => T): Lens[S, T, A, B] = ...
+}
+object SimpleLens {
+  def apply[S, A](_get: S => A, _set: (S, A) => S): SimpleLens[S, A] =
+    Lens[S, S, A, A](_get, _set)
+
+  /** Alternative syntax that allows the field type to be inferred rather and explicitly specified. */
+  def apply[S]: Constructor[S] = new Constructor[S]
+  final class Constructor[S] {
+    @inline def apply[A](_get: S => A)(_set: (S, A) => S): SimpleLens[S, A] = Lens[S, S, A, A](_get, _set)
+  }
+}
+
+// 1.0
+object Lens {
+  def apply[S, T, A, B](_get: S => A)(_set: (B, S) => T): Lens[S, T, A, B] = ...
+}
+object SimpleLens {
+  @inline def apply[S, A](_get: S => A)(_set: (A, S) => S): SimpleLens[S, A] = 
+    Lens(_get)(_set)
+}
+```
+* 
 
 ### Use Maybe and IList from scalaz instead of Option and List from std
 * `Maybe` can be transformed to `Option` by calling `toOption` 
