@@ -49,7 +49,6 @@ object SimpleLens {
     Lens(_get)(_set)
 }
 ```
-* 
 
 ### Use Maybe and IList from scalaz instead of Option and List from std
 * `Maybe` can be transformed to `Option` by calling `toOption` 
@@ -58,4 +57,6 @@ object SimpleLens {
 
 ### Merged `HeadOption` and `TailOption` into `Cons` type class
 
-
+### Macros
+* all macros have been moved to `monocle.macros` package
+* `mkLens` has been moved to `monocle.macros.internal`, i.e. it is not public anymore. Use `Lenser` or `@Lenses`
