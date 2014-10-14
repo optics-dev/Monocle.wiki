@@ -15,8 +15,8 @@ def _optional[P[_, _]: Step]: Optic[P, S, T, A, B]
 * All Optics use `asX` methods to transform Optics, e.g. `Prism[S, T, A, B]` has methods `asOptional: Optional[S, T, A, B]`, `asTraversal: Traversal[S, T, A, B]`, ... methods
 
 ### Compose direction
-* in 0.5, composeY meant that the result of the composition is a Optic of type Y
-* in 1.0, composeY means that you compose with an Optic of type Y
+* in 0.5, `composeY` meant that the result of the composition is a Optic of type `Y`
+* in 1.0, `composeY` means that you compose with an Optic of type `Y`
 ```scala
 // 0.5
 class X {
