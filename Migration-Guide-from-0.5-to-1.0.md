@@ -12,12 +12,29 @@ def _optional[P[_, _]: Step]: Optic[P, S, T, A, B]
 
 ### No inheritance between Optics
 * Optics are now final class or should be considered as if
-* All Optics use `asX` methods to transform Optics, e.g. `Prism` has an `asOptional`, `asTraversal`, ... methods
+* All Optics use `asX` methods to transform Optics, e.g. `Prism[S, T, A, B]` has methods `asOptional: Optional[S, T, A, B]`, `asTraversal: Traversal[S, T, A, B]`, ... methods
+
+### Compose direction
+* in 0.5, composeY meant that the result of the composition is a Optic of type Y
+* in 1.0, composeY means that you compose with an Optic of type Y
+```scala
+// 0.5
+class X {
+  def composeY[Z <: Y](z: Z): Y
+}
+
+// 1.0
+class X {
+  def composeY(y: Y): Z 
+}
+```
 
 ### Principal method changes
 * removed `set`, `modify`, `setOption`, `modifyOption`
 * `setF` became `set`
+* `setFOption` became `setMaybe`
 * `modifyF` became `modify`
+* `modifyFOption` became `modifyMaybe`
 * `modifyF` became `lift` or `multiLift` depending on the Optic
 * `getOption` became `getMaybe`
 
@@ -25,7 +42,7 @@ def _optional[P[_, _]: Step]: Optic[P, S, T, A, B]
 * Curry Optics constructor and merged Simple Optic constructors
 * Shuffle methods and parameters order to be consistent between Optics
 ```scala
-// 0.5.1
+// 0.5
 object Lens {
   def apply[S, T, A, B](_get: S => A, _set: (S, B) => T): Lens[S, T, A, B] = ...
 }
