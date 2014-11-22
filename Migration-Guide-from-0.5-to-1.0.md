@@ -74,6 +74,21 @@ object SimpleLens {
 * `IList` can be transformed to `List` by calling `toList` 
 * benefits: no variance, better scalaz support, safer methods
 
+### Renamed syntax
+* benefits: no ambiguity between `applyX` and `composeX` alias 
+| Method           | 0.5                      | 1.0                        |
+| ---------------- |:------------------------:|:--------------------------:|
+| composeTraversal | <code> &#124;->> </code> | <code> ^&#124;->> </code>  |
+| composeOptional  | <code> &#124;-?  </code> | <code> ^&#124;-?  </code>  |
+| composePrism     | <code> <-?       </code> | <code> ^<-? </code>        |
+| composeLens      | <code> &#124;->  </code> | <code> ^&#124;->  </code>  |
+| composeIso       | <code> <->       </code> | <code> ^<-> </code>        |
+| applyTraversal   | <code> &#124;->> </code> | <code> &&#124;->> </code>  | 
+| applyOptional    | <code> &#124;-?  </code> | <code> &&#124;-?  </code>  |
+| applyPrism       | <code> <-?       </code> | <code> &<-? </code>        |
+| applyLens        | <code> &#124;->  </code> | <code> &&#124;->  </code>  |
+| applyIso         | <code> <->       </code> | <code> &<-> </code>        |
+
 ### Merged type classes
 * `HeadOption` and `TailOption` into `Cons`
 * `Head` and `Tail` into `Cons1`
