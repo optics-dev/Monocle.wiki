@@ -1,33 +1,37 @@
 # Changes
 
-### Rewrote major Optics using `ProFunctor`
-* `Iso`, `Lens`, `Prism`, `Optional` are all defined in term of `Optic`
-```scala
-type Optic[P[_, _], S, T, A, B] = P[A, B] => P[S, T]
-def _iso[P[_, _]: Profunctor]: Optic[P, S, T, A, B]
-def _lens[P[_, _]: Strong]: Optic[P, S, T, A, B]
-def _prism[P[_, _]: ProChoice]: Optic[P, S, T, A, B]
-def _optional[P[_, _]: Step]: Optic[P, S, T, A, B]
-```
+### Rename Optics
+* `Iso`, `Lens`, `Prism`, `Optional`, `Traversal` and `Setter` were prepended by a P for Polymorphic
+* `SimpleIso`, `SimpleLens`, `SimplePrism`, `SimpleOptional`, `SimpleTraversal` and `SimpleSetter` lost `Simple`
+* For example, `Lens` was renamed to `PLens` and `SimpleLens` to `Lens`
+* benefits: in practice most optics are not polymorphic, so it is more convenient to have a shorter name for the most used optics.
 
 ### No inheritance between Optics
-* Optics are now final class or should be considered as if
+* Optics are now final classes except `PTraversal` and `Fold` 
 * All Optics use `asX` methods to transform Optics, e.g. `Prism[S, T, A, B]` has methods `asOptional: Optional[S, T, A, B]`, `asTraversal: Traversal[S, T, A, B]`, ... methods
+* benefits: 
+    * easier to reason about each optic as all methods related to an optic is in a single file
+    * better performances by reducing inderection
 
 ### Compose direction
 * in 0.5, `composeY` meant that the result of the composition is an Optic of type `Y`
 * in 1.0, `composeY` means that you compose with an Optic of type `Y`
 ```scala
 // 0.5
-class X {
-  def composeY[Z <: Y](z: Z): Y
+class Lens[S, T, A, B] {
+  def composeOptional[C, D](optional: Optional[A, B, C, D]): Optional[S, T, C, D]
+  def composeOptional[C, D](prism   :    Prism[A, B, C, D]): Optional[S, T, C, D]
 }
 
 // 1.0
-class X {
-  def composeY(y: Y): Z 
+class Lens[S, T, A, B] {
+  def composeOptional[C, D](optional: Optional[A, B, C, D]): Optional[S, T, C, D]
+  def composePrism[C, D](   prism   :    Prism[A, B, C, D]): Optional[S, T, C, D]
 }
 ```
+* benefits: 
+    * more intuitive definition
+    * possibility to copy paste entire path from one optic to another
 
 ### Main method changes
 * removed `set`, `modify`, `setOption`, `modifyOption`
