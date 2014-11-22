@@ -74,7 +74,11 @@ object SimpleLens {
 * `IList` can be transformed to `List` by calling `toList` 
 * benefits: no variance, better scalaz support, safer methods
 
-### Merged `HeadOption` and `TailOption` into `Cons` type class
+### Merged type classes
+* `HeadOption` and `TailOption` into `Cons`
+* `Head` and `Tail` into `Cons1`
+* `InitOption` and `LastOption` into `Snoc`
+* `Init` and `Last` into `Snoc1`
 
 ### Macros
 * all macros have been moved to `monocle.macros` package
