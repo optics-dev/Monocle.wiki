@@ -75,7 +75,6 @@ object SimpleLens {
 * benefits: no variance, better scalaz support, safer methods
 
 ### Renamed syntax
-* benefits: no ambiguity between `applyX` and `composeX` alias 
 | Method           | 0.5                      | 1.0                        |
 | ---------------- |:------------------------:|:--------------------------:|
 | composeTraversal | <code> &#124;->> </code> | <code> ^&#124;->> </code>  |
