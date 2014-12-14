@@ -61,11 +61,11 @@ object SimpleLens {
 }
 
 // 1.0
-object Lens {
-  def apply[S, T, A, B](_get: S => A)(_set: B => S => T): Lens[S, T, A, B] = ...
+object PLens {
+  def apply[S, T, A, B](_get: S => A)(_set: B => S => T): PLens[S, T, A, B] = ...
 }
-object SimpleLens {
-  def apply[S, A](_get: S => A)(_set: A => S => S): SimpleLens[S, A] = ...
+object Lens {
+  def apply[S, A](_get: S => A)(_set: A => S => S): Lens[S, A] = ...
 }
 ```
 
@@ -88,11 +88,13 @@ object SimpleLens {
 | applyLens        | <code> &#124;->  </code> | <code> &&#124;->  </code>  |
 | applyIso         | <code> <->       </code> | <code> &<-> </code>        |
 
-### Merged type classes
-* `HeadOption` and `TailOption` into `Cons`
-* `Head` and `Tail` into `Cons1`
-* `InitOption` and `LastOption` into `Snoc`
-* `Init` and `Last` into `Snoc1`
+### Simplified type classes
+* merged `HeadOption` and `TailOption` into `Cons`
+* merged `Head` and `Tail` into `Cons1`
+* merged `InitOption` and `LastOption` into `Snoc`
+* merged `Init` and `Last` into `Snoc1`
+* removed `SafeCast` as it was simply a way to summon `Prism` implicitly
+* removed `AtBit` and defined `Index[S, Int, Boolean]` where `S` is a numeric type
 
 ### Macros
 * all macros have been moved to `monocle.macros` package
