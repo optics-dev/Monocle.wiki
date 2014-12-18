@@ -1,3 +1,11 @@
+These benchmarks were generated using Java Micro benchmark with the following [code](https://github.com/julien-truffaut/Monocle/tree/2fce8bec651f1dc2296f75344eda2de128c703df/bench/src/main/scala/monocle/bench). You can run then on your machine using ```sbt monocle-bench/run```.
+
+`get x` means the method `get` was benchmarked using x composition, e.g. get 3:
+
+```scala
+def get3() = lens1 composeLens lens2 composeLens lens3 composeLens lens4
+```
+
 ### Lens Benchmark
 
 | Method     | std        | 1.0       | 1.0 / std |
@@ -25,4 +33,3 @@
 |   modify 0 |   78565817 | 113882414 |  144.95 % |
 |   modify 3 |   28113727 |  14394229 |   51.20 % |
 |   modify 6 |   17754691 |   8713517 |   49.08 % |
-
