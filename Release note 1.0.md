@@ -3,15 +3,14 @@
 ### Rename Optics
 * `Iso`, `Lens`, `Prism`, `Optional`, `Traversal` and `Setter` were prepended by a P for Polymorphic
 * `SimpleIso`, `SimpleLens`, `SimplePrism`, `SimpleOptional`, `SimpleTraversal` and `SimpleSetter` lost `Simple`
-* For example, `Lens` was renamed to `PLens` and `SimpleLens` to `Lens`
+* for example, `Lens` was renamed to `PLens` and `SimpleLens` to `Lens`
 * benefits: in practice most optics are not polymorphic, so it is more convenient to have a shorter name for the most used optics.
 
 ### No inheritance between Optics
-* Optics are now final classes except `PTraversal` and `Fold` 
 * All Optics use `asX` methods to transform Optics, e.g. `Prism[S, T, A, B]` has methods `asOptional: Optional[S, T, A, B]`, `asTraversal: Traversal[S, T, A, B]`, ... methods
 * benefits: 
     * easier to reason about each optic as all methods related to an optic is in a single file
-    * better performances by reducing inderection
+    * better performances by reducing indirection, benchmarks can be found[here](https://github.com/julien-truffaut/Monocle/wiki/Benchmark)
 
 ### Compose direction
 * in 0.5, `composeY` meant that the result of the composition is an Optic of type `Y`
