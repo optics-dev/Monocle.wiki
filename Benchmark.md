@@ -3,7 +3,7 @@ These benchmarks were generated using Java Micro benchmark with the following [c
 `get x` means the method `get` was benchmarked using x composition, e.g.
 
 ```scala
-def get3() = lens1 composeLens lens2 composeLens lens3 composeLens lens4
+def get3() = (lens1 composeLens lens2 composeLens lens3 composeLens lens4).get(x)
 ```
 
 ### Lens Benchmark
