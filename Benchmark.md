@@ -1,6 +1,6 @@
 These benchmarks were generated using Java Micro benchmark with the following [code](https://github.com/julien-truffaut/Monocle/tree/2fce8bec651f1dc2296f75344eda2de128c703df/bench/src/main/scala/monocle/bench). You can run then on your machine using ```sbt monocle-bench/run```.
 
-`get x` means the method `get` was benchmarked using x composition, e.g. get 3:
+`get x` means the method `get` was benchmarked using x composition, e.g.
 
 ```scala
 def get3() = lens1 composeLens lens2 composeLens lens3 composeLens lens4
