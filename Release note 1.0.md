@@ -10,7 +10,7 @@
 * All Optics use `asX` methods to transform Optics, e.g. `Prism[S, T, A, B]` has methods `asOptional: Optional[S, T, A, B]`, `asTraversal: Traversal[S, T, A, B]`, ... methods
 * benefits: 
     * easier to reason about each optic as all methods related to an optic is in a single file
-    * better performances by reducing indirection, benchmarks can be found[here](https://github.com/julien-truffaut/Monocle/wiki/Benchmark)
+    * better performances by reducing indirection, benchmarks can be found [here](https://github.com/julien-truffaut/Monocle/wiki/Benchmark)
 
 ### Compose direction
 * in 0.5, `composeY` meant that the result of the composition is an Optic of type `Y`
