@@ -41,7 +41,7 @@ The second and third columns compare the number of operations per seconds betwee
 * `Lens` get is a least efficient method comparing to vanilla scala. I suppose the JVM is giving a special treatment to field access.
 * I don't know why `Prism` modify 0 gives better results than the std counter part, here is the benchmark code for [Prism](https://github.com/julien-truffaut/Monocle/blob/2fce8bec651f1dc2296f75344eda2de128c703df/bench/src/main/scala/monocle/bench/MonoclePrismBench.scala#L23) and [std](https://github.com/julien-truffaut/Monocle/blob/2fce8bec651f1dc2296f75344eda2de128c703df/bench/src/main/scala/monocle/bench/StdPrismBench.scala#L9-L10)
 
-### Raw Results
+### Raw Benchmark
 
     [info] Benchmark                                      Mode  Samples           Score  Score error  Units
     [info] m.b.MonocleLensBench.get0                     thrpt      200   490626792.769   398890.369  ops/s
@@ -76,19 +76,19 @@ The second and third columns compare the number of operations per seconds betwee
     [info] m.b.StdLensBench.modify6                      thrpt      200    26378050.260    74351.145  ops/s
     [info] m.b.StdLensBench.modifyF0                     thrpt      200    67250991.310   207351.325  ops/s
     [info] m.b.StdLensBench.modifyF3                     thrpt      200    42281884.337   202173.605  ops/s
-[info] m.b.StdLensBench.modifyF6                     thrpt      200    15430929.156    38899.686  ops/s
-[info] m.b.StdLensBench.set0                         thrpt      200   226999426.603  1252220.695  ops/s
-[info] m.b.StdLensBench.set3                         thrpt      200    43527376.644   116913.372  ops/s
-[info] m.b.StdLensBench.set6                         thrpt      200    26670495.593    69261.467  ops/s
-[info] m.b.StdPrismBench.getMaybe0                   thrpt      200   297893472.520   738035.272  ops/s
-[info] m.b.StdPrismBench.getMaybe3                   thrpt      200    68579766.273   146378.565  ops/s
-[info] m.b.StdPrismBench.getMaybe6                   thrpt      200    36694008.256   103071.054  ops/s
-[info] m.b.StdPrismBench.modify0                     thrpt      200    78565817.786   202485.275  ops/s
-[info] m.b.StdPrismBench.modify3                     thrpt      200    28113727.221    74744.272  ops/s
-[info] m.b.StdPrismBench.modify6                     thrpt      200    17754691.871   234715.595  ops/s
-[info] m.b.StdTraversalBench.caseClassGetAll         thrpt      200    57882660.283   195338.863  ops/s
-[info] m.b.StdTraversalBench.caseClassModify         thrpt      200   266332286.023  3158340.986  ops/s
-[info] m.b.StdTraversalBench.caseClassSet            thrpt      200   294902701.676  1671638.950  ops/s
-[info] m.b.StdTraversalBench.collectionGetAll        thrpt      200      190248.969      503.692  ops/s
-[info] m.b.StdTraversalBench.collectionModify        thrpt      200      503448.900      599.037  ops/s
-[info] m.b.StdTraversalBench.collectionSet           thrpt      200      554949.856      740.539  ops/s
+    [info] m.b.StdLensBench.modifyF6                     thrpt      200    15430929.156    38899.686  ops/s
+    [info] m.b.StdLensBench.set0                         thrpt      200   226999426.603  1252220.695  ops/s
+    [info] m.b.StdLensBench.set3                         thrpt      200    43527376.644   116913.372  ops/s
+    [info] m.b.StdLensBench.set6                         thrpt      200    26670495.593    69261.467  ops/s
+    [info] m.b.StdPrismBench.getMaybe0                   thrpt      200   297893472.520   738035.272  ops/s
+    [info] m.b.StdPrismBench.getMaybe3                   thrpt      200    68579766.273   146378.565  ops/s
+    [info] m.b.StdPrismBench.getMaybe6                   thrpt      200    36694008.256   103071.054  ops/s
+    [info] m.b.StdPrismBench.modify0                     thrpt      200    78565817.786   202485.275  ops/s
+    [info] m.b.StdPrismBench.modify3                     thrpt      200    28113727.221    74744.272  ops/s
+    [info] m.b.StdPrismBench.modify6                     thrpt      200    17754691.871   234715.595  ops/s
+    [info] m.b.StdTraversalBench.caseClassGetAll         thrpt      200    57882660.283   195338.863  ops/s
+    [info] m.b.StdTraversalBench.caseClassModify         thrpt      200   266332286.023  3158340.986  ops/s
+    [info] m.b.StdTraversalBench.caseClassSet            thrpt      200   294902701.676  1671638.950  ops/s
+    [info] m.b.StdTraversalBench.collectionGetAll        thrpt      200      190248.969      503.692  ops/s
+    [info] m.b.StdTraversalBench.collectionModify        thrpt      200      503448.900      599.037  ops/s
+    [info] m.b.StdTraversalBench.collectionSet           thrpt      200      554949.856      740.539  ops/s
