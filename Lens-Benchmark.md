@@ -1,6 +1,6 @@
 ## Protocol
 
-10 fork of the jvm, each with 20 warmup and 20 samples iterations, resulting in 200 samples per method.
+10 fork of the jvm, each with 20 warmup and 20 samples iterations, resulting in 200 samples iterations per method. Each iteration corresponds to 1 second, so potentially millions of run.
 
 To reproduce, clone Monocle and run following commands:
 ```
