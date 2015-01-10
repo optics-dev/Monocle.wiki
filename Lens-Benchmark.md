@@ -12,6 +12,12 @@ monocle-bench/run -rf=csv .*Lens.*
 Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) with the following [code](https://github.com/julien-truffaut/Monocle/tree/78b64f20ace4f9f0dd88b4f56740c2c37231beca/bench/src/main/scala/monocle/bench)
 
 
+`lensGetX` means the method `get` of `Lens` was benchmarked using `x` composition, e.g.
+
+```scala
+def get3() = (lens1 composeLens lens2 composeLens lens3 composeLens lens4).get(x)
+```
+
 ## Formatted Results
 |Method|Monocle / Std|Scalaz / Std|Shapeless / Std|Std|Monocle|Scalaz|Shapeless|
 |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
