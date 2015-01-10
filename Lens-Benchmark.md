@@ -19,7 +19,7 @@ def get3() = (lens1 composeLens lens2 composeLens lens3 composeLens lens4).get(x
 ```
 
 ## Formatted Results
-|Method|Monocle / Std|Scalaz / Std|Shapeless / Std|Std|Monocle|Scalaz|Shapeless|
+|Method|Monocle / Std|Scalaz / Std|Shapeless / Std|Std (ops/s)|Monocle (ops/s)|Scalaz (ops/s)|Shapeless (ops/s)|
 |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
 |lensGet0|50 %|10 %|8 %|520415164|260607533|56506198|42355028|
 |lensGet3|15 %|2 %|2 %|397312254|62296871|8422745|9165284|
