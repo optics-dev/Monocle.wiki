@@ -2,7 +2,7 @@
 
 10 forks of the jvm, each with 20 warm-up and 20 samples iterations, resulting in 200 samples iterations per method. Each iteration corresponds to potentially millions of run.
 
-Update: Each method (`get`, `set`, `modify`, `modifyF`) is applied on every element of a randomly generated array of 100 `Nested0.
+Update: Each method (`get`, `set`, `modify`, `modifyF`) is applied on every element of a randomly generated array of 100 `Nested0`.
 
 To reproduce, clone Monocle and run following commands:
 ```
