@@ -11,7 +11,7 @@ project monocle-bench
 monocle-bench/run -rf=csv .*Lens.* 
 ```
 
-Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) with the following [code](https://github.com/julien-truffaut/Monocle/tree/78b64f20ace4f9f0dd88b4f56740c2c37231beca/bench/src/main/scala/monocle/bench)
+Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) with the following [code](https://github.com/julien-truffaut/Monocle/tree/26c3036c986fd7c51c13ce316840f80a5f8bb1c2/bench/src/main/scala/monocle/bench)
 
 
 `lensGetX` means the method `get` of `Lens` was benchmarked using `x` composition, e.g.
