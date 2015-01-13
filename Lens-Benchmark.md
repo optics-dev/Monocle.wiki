@@ -84,75 +84,9 @@ def get3() = (lens1 composeLens lens2 composeLens lens3 composeLens lens4).get(x
 "monocle.bench.StdLensBench.lensSet6","thrpt",1,200,2.592393779726093E7,56936.30901634461,"ops/s"
 ```
 
-## Round 2
+## Random Array Benchmark
 
-from branch bench-experiment
-
-|Method|Monocle / Std|Scalaz / Std|Shapeless / Std|Std|Monocle|Scalaz|Shapeless|
-|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
-|lensGet0|96 %|16 %|10 %|28757099|27645084|4603201|3078848|
-|lensGet3|26 %|3 %|3 %|24658241|6516590|788676|836539|
-|lensGet6|17 %|2 %|2 %|20150962|3563068|427769|495240|
-|lensModify0|42 %|16 %|5 %|17856460|7538695|3014202|1039272|
-|lensModify3|36 %|15 %|5 %|4131072|1523649|651428|218966|
-|lensModify6|49 %|18 %|7 %|1807038|896428|339331|128019|
-|lensModifyF0|82 %|60 %|N/A|2714718|2240451|1641230|N/A|
-|lensModifyF3|29 %|20 %|N/A|2538793|736783|521569|N/A|
-|lensModifyF6|40 %|27 %|N/A|1087811|442825|303287|N/A|
-|lensSet0|93 %|11 %|5 %|20892594|19507788|2438937|1211416|
-|lensSet3|44 %|14 %|7 %|4263003|1908692|610974|304402|
-|lensSet6|56 %|18 %|9 %|1847081|1040732|341548|175228|
-
-```scala
-"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit"
-"monocle.bench.MonocleLensBench.lensGet0","thrpt",1,200,2.7645084042668432E7,93981.40887714471,"ops/s"
-"monocle.bench.MonocleLensBench.lensGet3","thrpt",1,200,6516590.557649953,43511.12946965658,"ops/s"
-"monocle.bench.MonocleLensBench.lensGet6","thrpt",1,200,3563068.236971983,14336.388532685638,"ops/s"
-"monocle.bench.MonocleLensBench.lensModify0","thrpt",1,200,7538695.00519048,22515.662253301012,"ops/s"
-"monocle.bench.MonocleLensBench.lensModify3","thrpt",1,200,1523649.253865357,6940.703006628327,"ops/s"
-"monocle.bench.MonocleLensBench.lensModify6","thrpt",1,200,896428.3779909968,4124.306301233459,"ops/s"
-"monocle.bench.MonocleLensBench.lensModifyF0","thrpt",1,200,2240451.6169886338,10716.604309752665,"ops/s"
-"monocle.bench.MonocleLensBench.lensModifyF3","thrpt",1,200,736783.6212184407,3754.5366481675383,"ops/s"
-"monocle.bench.MonocleLensBench.lensModifyF6","thrpt",1,200,442825.8762140064,2435.1248851177547,"ops/s"
-"monocle.bench.MonocleLensBench.lensSet0","thrpt",1,200,1.9507788136164244E7,72552.21100216967,"ops/s"
-"monocle.bench.MonocleLensBench.lensSet3","thrpt",1,200,1908692.6564083663,7737.424242854184,"ops/s"
-"monocle.bench.MonocleLensBench.lensSet6","thrpt",1,200,1040732.7827385946,4690.748362443173,"ops/s"
-"monocle.bench.ScalazLensBench.lensGet0","thrpt",1,200,4603201.827420829,24024.969122125185,"ops/s"
-"monocle.bench.ScalazLensBench.lensGet3","thrpt",1,200,788676.1192074035,9378.916933695953,"ops/s"
-"monocle.bench.ScalazLensBench.lensGet6","thrpt",1,200,427769.3834482042,3091.6110343109053,"ops/s"
-"monocle.bench.ScalazLensBench.lensModify0","thrpt",1,200,3014202.241138154,52872.60560219884,"ops/s"
-"monocle.bench.ScalazLensBench.lensModify3","thrpt",1,200,651428.6834830185,7225.0773631585425,"ops/s"
-"monocle.bench.ScalazLensBench.lensModify6","thrpt",1,200,339331.8437375037,4695.1896109822255,"ops/s"
-"monocle.bench.ScalazLensBench.lensModifyF0","thrpt",1,200,1641230.360071092,49511.89279061862,"ops/s"
-"monocle.bench.ScalazLensBench.lensModifyF3","thrpt",1,200,521569.6032327667,2849.891518241099,"ops/s"
-"monocle.bench.ScalazLensBench.lensModifyF6","thrpt",1,200,303287.6353370673,3887.3649772892236,"ops/s"
-"monocle.bench.ScalazLensBench.lensSet0","thrpt",1,200,2438937.0838566925,22939.511003623495,"ops/s"
-"monocle.bench.ScalazLensBench.lensSet3","thrpt",1,200,610974.9938476302,4891.227225545335,"ops/s"
-"monocle.bench.ScalazLensBench.lensSet6","thrpt",1,200,341548.2457663297,1444.3857659152209,"ops/s"
-"monocle.bench.ShapelessLensBench.lensGet0","thrpt",1,200,3078848.6965563027,15307.622657739874,"ops/s"
-"monocle.bench.ShapelessLensBench.lensGet3","thrpt",1,200,836539.4040325938,2878.4146764635493,"ops/s"
-"monocle.bench.ShapelessLensBench.lensGet6","thrpt",1,200,495240.85325469123,1736.9074698664392,"ops/s"
-"monocle.bench.ShapelessLensBench.lensModify0","thrpt",1,200,1039272.0567589194,14614.746356687276,"ops/s"
-"monocle.bench.ShapelessLensBench.lensModify3","thrpt",1,200,218966.52252322377,2315.4214343792396,"ops/s"
-"monocle.bench.ShapelessLensBench.lensModify6","thrpt",1,200,128019.56325705594,1233.1194588874919,"ops/s"
-"monocle.bench.ShapelessLensBench.lensSet0","thrpt",1,200,1211416.1479314663,2674.0691844258326,"ops/s"
-"monocle.bench.ShapelessLensBench.lensSet3","thrpt",1,200,304402.394028222,1919.8218445240138,"ops/s"
-"monocle.bench.ShapelessLensBench.lensSet6","thrpt",1,200,175228.44898851536,423.51667909848646,"ops/s"
-"monocle.bench.StdLensBench.lensGet0","thrpt",1,200,2.8757099027866602E7,160117.85766751028,"ops/s"
-"monocle.bench.StdLensBench.lensGet3","thrpt",1,200,2.4658241779564094E7,85252.99472096068,"ops/s"
-"monocle.bench.StdLensBench.lensGet6","thrpt",1,200,2.0150962584014967E7,54597.51375306051,"ops/s"
-"monocle.bench.StdLensBench.lensModify0","thrpt",1,200,1.7856460037468523E7,87978.02209161638,"ops/s"
-"monocle.bench.StdLensBench.lensModify3","thrpt",1,200,4131072.725642694,9040.460705544085,"ops/s"
-"monocle.bench.StdLensBench.lensModify6","thrpt",1,200,1807038.02784527,4304.806190554818,"ops/s"
-"monocle.bench.StdLensBench.lensModifyF0","thrpt",1,200,2714718.3134529926,15016.426101563355,"ops/s"
-"monocle.bench.StdLensBench.lensModifyF3","thrpt",1,200,2538793.1402474996,5926.4047526703125,"ops/s"
-"monocle.bench.StdLensBench.lensModifyF6","thrpt",1,200,1087811.7564983293,4269.54621371568,"ops/s"
-"monocle.bench.StdLensBench.lensSet0","thrpt",1,200,2.089259475871303E7,108559.61305091715,"ops/s"
-"monocle.bench.StdLensBench.lensSet3","thrpt",1,200,4263003.588357445,11896.62341549641,"ops/s"
-"monocle.bench.StdLensBench.lensSet6","thrpt",1,200,1847081.694487232,4373.461841852735,"ops/s"
-```
-
-## round 3
+For the following result, I generated 100 random `Nested0` and each method (`get`, `set`, `modify`, `modifyF`) is applied on each element of the array. @non recommended this protocol in order to avoid any potential optimization by the jvm caused by static input.
 
 |Method|Monocle / Std (%)|Scalaz / Std (%)|Shapeless / Std (%)|Std (ops/s)|Monocle (ops/s)|Scalaz (ops/s)|Shapeless (ops/s)|
 |-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
