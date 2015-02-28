@@ -1,8 +1,6 @@
 ## Protocol
 
-10 forks of the jvm, each with 20 warm-up and 20 samples iterations, resulting in 200 samples iterations per method. Each iteration corresponds to potentially millions of run.
-
-Update: Each method (`get`, `set`, `modify`, `modifyF`) is applied on every element of a randomly generated array of 100 `Nested0`.
+10 forks of the jvm, each with 20 warm-up and 20 samples iterations, resulting in 200 samples iterations per method. Each iteration corresponds to potentially million of executions.
 
 To reproduce, clone Monocle and run following commands:
 ```
@@ -11,13 +9,95 @@ project monocle-bench
 monocle-bench/run -rf=csv .*Lens.* 
 ```
 
-Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) with the following [code](https://github.com/julien-truffaut/Monocle/tree/26c3036c986fd7c51c13ce316840f80a5f8bb1c2/bench/src/main/scala/monocle/bench)
-
+Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) using code from `bench` module.
 
 `lensGetX` means the method `get` of `Lens` was benchmarked using `x` composition, e.g.
 
 ```scala
 def get3() = (lens1 composeLens lens2 composeLens lens3 composeLens lens4).get(x)
+```
+
+## How to read the results
+
+if `lensModify3` for `Std / Monocle` is 35.56 %, it means that std (i.e. standard scala) is around 3 times faster than `Monocle` for the method `lensModify3`.
+
+
+## Use random input from jmh and measure in μs/ops (28/02/2015)
+
+|Method|Std / Monocle Macro (%)|Std / Monocle (%)|Std / Scalaz (%)|Std / Shapeless (%)|
+|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
+|lensGet0|45.56|37.65|9.69|7.08|
+|lensGet3|18.03|13.02|2.27|2.26|
+|lensGet6|14.93|9.77|1.64|1.68|
+|lensModify0|77.43|47.72|25.20|8.08|
+|lensModify3|48.22|28.77|14.20|4.89|
+|lensModify6|52.25|29.33|12.93|4.98|
+|lensModifyF0|41.98|60.46|39.63|N/A|
+|lensModifyF3|39.24|27.78|19.89|N/A|
+|lensModifyF6|37.93|29.44|19.78|N/A|
+|lensSet0|81.24|81.29|17.21|12.16|
+|lensSet3|54.93|34.18|13.42|6.59|
+|lensSet6|51.00|31.69|12.24|6.55|
+
+```
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit"
+"monocle.bench.MonocleLensBench.lensGet0","avgt",1,200.000000,0.005846,0.000323,"us/op"
+"monocle.bench.MonocleLensBench.lensGet3","avgt",1,200.000000,0.022520,0.000200,"us/op"
+"monocle.bench.MonocleLensBench.lensGet6","avgt",1,200.000000,0.041114,0.000315,"us/op"
+"monocle.bench.MonocleLensBench.lensModify0","avgt",1,200.000000,0.015668,0.000148,"us/op"
+"monocle.bench.MonocleLensBench.lensModify3","avgt",1,200.000000,0.082020,0.000455,"us/op"
+"monocle.bench.MonocleLensBench.lensModify6","avgt",1,200.000000,0.142400,0.000830,"us/op"
+"monocle.bench.MonocleLensBench.lensModifyF0","avgt",1,200.000000,0.030589,0.000140,"us/op"
+"monocle.bench.MonocleLensBench.lensModifyF3","avgt",1,200.000000,0.136045,0.000775,"us/op"
+"monocle.bench.MonocleLensBench.lensModifyF6","avgt",1,200.000000,0.226614,0.001054,"us/op"
+"monocle.bench.MonocleLensBench.lensSet0","avgt",1,200.000000,0.007599,0.000042,"us/op"
+"monocle.bench.MonocleLensBench.lensSet3","avgt",1,200.000000,0.069027,0.000517,"us/op"
+"monocle.bench.MonocleLensBench.lensSet6","avgt",1,200.000000,0.130762,0.000967,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensGet0","avgt",1,200.000000,0.004831,0.000037,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensGet3","avgt",1,200.000000,0.016257,0.000181,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensGet6","avgt",1,200.000000,0.026912,0.000215,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModify0","avgt",1,200.000000,0.009655,0.000063,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModify3","avgt",1,200.000000,0.048938,0.000360,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModify6","avgt",1,200.000000,0.079917,0.000820,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModifyF0","avgt",1,200.000000,0.044050,0.000221,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModifyF3","avgt",1,200.000000,0.096324,0.000815,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensModifyF6","avgt",1,200.000000,0.175852,0.001542,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensSet0","avgt",1,200.000000,0.007603,0.000063,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensSet3","avgt",1,200.000000,0.042953,0.000229,"us/op"
+"monocle.bench.MonocleMacroLensBench.lensSet6","avgt",1,200.000000,0.081250,0.000836,"us/op"
+"monocle.bench.ScalazLensBench.lensGet0","avgt",1,200.000000,0.022725,0.000115,"us/op"
+"monocle.bench.ScalazLensBench.lensGet3","avgt",1,200.000000,0.128934,0.000818,"us/op"
+"monocle.bench.ScalazLensBench.lensGet6","avgt",1,200.000000,0.244529,0.003090,"us/op"
+"monocle.bench.ScalazLensBench.lensModify0","avgt",1,200.000000,0.029665,0.000258,"us/op"
+"monocle.bench.ScalazLensBench.lensModify3","avgt",1,200.000000,0.166207,0.002211,"us/op"
+"monocle.bench.ScalazLensBench.lensModify6","avgt",1,200.000000,0.323053,0.003443,"us/op"
+"monocle.bench.ScalazLensBench.lensModifyF0","avgt",1,200.000000,0.046662,0.000405,"us/op"
+"monocle.bench.ScalazLensBench.lensModifyF3","avgt",1,200.000000,0.190031,0.002106,"us/op"
+"monocle.bench.ScalazLensBench.lensModifyF6","avgt",1,200.000000,0.337266,0.003115,"us/op"
+"monocle.bench.ScalazLensBench.lensSet0","avgt",1,200.000000,0.035901,0.000471,"us/op"
+"monocle.bench.ScalazLensBench.lensSet3","avgt",1,200.000000,0.175732,0.002259,"us/op"
+"monocle.bench.ScalazLensBench.lensSet6","avgt",1,200.000000,0.338551,0.013451,"us/op"
+"monocle.bench.ShapelessLensBench.lensGet0","avgt",1,200.000000,0.031096,0.000976,"us/op"
+"monocle.bench.ShapelessLensBench.lensGet3","avgt",1,200.000000,0.129421,0.001562,"us/op"
+"monocle.bench.ShapelessLensBench.lensGet6","avgt",1,200.000000,0.238459,0.006761,"us/op"
+"monocle.bench.ShapelessLensBench.lensModify0","avgt",1,200.000000,0.092537,0.001702,"us/op"
+"monocle.bench.ShapelessLensBench.lensModify3","avgt",1,200.000000,0.483053,0.008188,"us/op"
+"monocle.bench.ShapelessLensBench.lensModify6","avgt",1,200.000000,0.837779,0.009187,"us/op"
+"monocle.bench.ShapelessLensBench.lensSet0","avgt",1,200.000000,0.050803,0.000493,"us/op"
+"monocle.bench.ShapelessLensBench.lensSet3","avgt",1,200.000000,0.358253,0.002739,"us/op"
+"monocle.bench.ShapelessLensBench.lensSet6","avgt",1,200.000000,0.632707,0.012949,"us/op"
+"monocle.bench.StdLensBench.lensGet0","avgt",1,200.000000,0.002201,0.000014,"us/op"
+"monocle.bench.StdLensBench.lensGet3","avgt",1,200.000000,0.002931,0.000016,"us/op"
+"monocle.bench.StdLensBench.lensGet6","avgt",1,200.000000,0.004017,0.000044,"us/op"
+"monocle.bench.StdLensBench.lensModify0","avgt",1,200.000000,0.007476,0.000057,"us/op"
+"monocle.bench.StdLensBench.lensModify3","avgt",1,200.000000,0.023598,0.000140,"us/op"
+"monocle.bench.StdLensBench.lensModify6","avgt",1,200.000000,0.041760,0.000107,"us/op"
+"monocle.bench.StdLensBench.lensModifyF0","avgt",1,200.000000,0.018494,0.000076,"us/op"
+"monocle.bench.StdLensBench.lensModifyF3","avgt",1,200.000000,0.037798,0.000125,"us/op"
+"monocle.bench.StdLensBench.lensModifyF6","avgt",1,200.000000,0.066707,0.000439,"us/op"
+"monocle.bench.StdLensBench.lensSet0","avgt",1,200.000000,0.006177,0.000018,"us/op"
+"monocle.bench.StdLensBench.lensSet3","avgt",1,200.000000,0.023592,0.000054,"us/op"
+"monocle.bench.StdLensBench.lensSet6","avgt",1,200.000000,0.041437,0.000131,"us/op"
 ```
 
 ## Override get and set in macros (15/01/2015)
