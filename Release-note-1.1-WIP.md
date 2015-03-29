@@ -10,7 +10,7 @@
 * type classes e.g. `Compose`, `Category`, `Arrow`, `Choice`
 * methods e.g. `id`, `codiagonal`, `first`, `second`, `sum`, `product`
 
-### Macros to generate `Iso` and `Prism`
+### Macro
 * `monocle.macros.GenIso` generates `Iso` for case class with a single accessor
 * `monocle.macros.GenPrism` generates `Prism` for sealed trait
 ```scala
@@ -21,6 +21,8 @@ sealed trait Foo
 case class Bar(i: Int, b: Boolean)
 GenPrism[Foo, Bar]: Prism[Foo, Bar]
 ```
+* `@Lenses` now supports case classes with type parameters [see](https://github.com/julien-truffaut/Monocle/blob/697bbf0ca3cbb1e8e8b3a63626fc45dfca3cd3cf/example/src/test/scala/monocle/LensExample.scala#L62)
+* `Lenser` is deprecated, use `GenLens` instead (same functionality but more consistant naming)
 
 ### Spark friendly
 * Optics and type classes extends `Serializable`
