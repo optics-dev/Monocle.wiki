@@ -1,12 +1,12 @@
-### all Optics are now abstract classes
+### All Optics are now abstract classes
 * easier to change implementation and maintain backward compatibility
 * offer faster implementation using macros or `new` (not recommended)
 
-### deprecate use of `Maybe` and `IList` in interface
+### Deprecate use of `Maybe` and `IList` in interface
 * 1.0.0 replaced `Option` by `scalaz.Maybe` but it turns out that `Maybe` advantages are not worth the cost of moving away from scala std.
 * same between `List` and `scalaz.IList`
 
-### add `Category` related instances and methods
+### Add `Category` related instances and methods
 * type classes e.g. `Compose`, `Category`, `Arrow`, `Choice`
 * methods e.g. `id`, `codiagonal`, `first`, `second`, `sum`, `product`
 
