@@ -21,3 +21,6 @@ sealed trait Foo
 case class Bar(i: Int, b: Boolean)
 GenPrism[Foo, Bar]: Prism[Foo, Bar]
 ```
+
+### Spark friendly
+* Optics and type classes extends `Serializable`
