@@ -26,3 +26,6 @@ GenPrism[Foo, Bar]: Prism[Foo, Bar]
 
 ### Spark friendly
 * Optics and type classes extends `Serializable`
+
+### Syntax
+* using optics as an infix operator operator requires a single import `monocle.syntax.apply` or `monocle.syntax._` 
