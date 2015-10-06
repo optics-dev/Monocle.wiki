@@ -5,8 +5,7 @@
 To reproduce, clone Monocle and run following commands:
 ```
 sbt
-project monocle-bench
-monocle-bench/run -rf=csv .*Lens.* 
+bench/jmh:run -rf=csv .*Lens.*
 ```
 
 Benchmarks were generated using [jmh](http://openjdk.java.net/projects/code-tools/jmh/) using code from `bench` module.
