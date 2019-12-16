@@ -23,8 +23,9 @@ if `lensModify3` for `Std / Monocle` is 35.56 %, it means that std (i.e. standar
 
 ## Use random input from jmh and measure in μs/ops (28/02/2015)
 
+
 |Method|Std / Monocle Macro (%)|Std / Monocle (%)|Std / Scalaz (%)|Std / Shapeless (%)|
-|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
+|-----------:|-----------:|-----------:|-----------:|-----------:|
 |lensGet0|45.56|37.65|9.69|7.08|
 |lensGet3|18.03|13.02|2.27|2.26|
 |lensGet6|14.93|9.77|1.64|1.68|
@@ -37,6 +38,7 @@ if `lensModify3` for `Std / Monocle` is 35.56 %, it means that std (i.e. standar
 |lensSet0|81.24|81.29|17.21|12.16|
 |lensSet3|54.93|34.18|13.42|6.59|
 |lensSet6|51.00|31.69|12.24|6.55|
+
 
 ```
 "Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit"
@@ -102,7 +104,7 @@ if `lensModify3` for `Std / Monocle` is 35.56 %, it means that std (i.e. standar
 ## Override get and set in macros (15/01/2015)
 
 |Method|Monocle Macro / Std (%)|Monocle / Std (%)|Scalaz / Std (%)|Shapeless / Std (%)|
-|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|
+|-----------:|-----------:|-----------:|-----------:|-----------:|
 |lensGet0|21.24|18.75|3.92|3.11|
 |lensGet3|9.27|7.24|1.10|1.19|
 |lensGet6|9.29|6.42|1.02|1.15|
